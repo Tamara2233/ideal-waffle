@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Логистика Плюс — Бесперебойные перевозки</title>
+  <meta name="description" content="Логистика Плюс — надежные и эффективные логистические решения. Орехово-Зуево, ул. Пушкино, 3А. Тел.: 7-969-281-7760" />
+  <!-- Небольшой стиль — сдержанные тона -->
+  <style>
+    /* Базовые стили */
+    :root{
+      --bg:#f6f7f9;
+      --card:#ffffff;
+      --accent:#1f3b57;   /* глубокий синий */
+      --muted:#6b7280;    /* серо-синий */
+      --accent-2:#2b7a78; /* неброский акцент */
+      --radius:10px;
+      --maxw:960px;
+      --pad:24px;
+      --shadow: 0 6px 18px rgba(31,59,87,0.08);
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--bg),#eef2f6 120px);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    .wrap{
+      max-width:var(--maxw);
+      margin:28px auto;
+      padding:12px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      text-decoration:none;
+      color:var(--accent);
+    }
+    .logo{
+      width:64px;
+      height:64px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg, #fff, #f3f7fb);
+      border-radius:12px;
+      box-shadow: var(--shadow);
+      padding:8px;
+    }
+    .brand h1{
+      margin:0;
+      font-size:18px;
+      letter-spacing:0.2px;
+    }
+    .brand p{ margin:0; color:var(--muted); font-size:13px; }
+
+    nav{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .btn{
+      padding:8px 14px;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:600;
+      border:1px solid rgba(31,59,87,0.08);
+      background:transparent;
+      color:var(--accent);
+      font-size:14px;
+    }
+    .hero{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:calc(var(--pad) + 4px);
+      box-shadow: var(--shadow);
+      display:grid;
+      grid-template-columns:1fr 320px;
+      gap:20px;
+      align-items:center;
+    }
+    .intro h2{
+      margin:0 0 8px 0;
+      color:var(--accent);
+      font-size:26px;
+    }
+    .intro p.lead{
+      margin:0 0 16px 0;
+      color:var(--muted);
+      font-size:15px;
+    }
+    .features{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .feature{
+      background:#fbfdfe;
+      border-radius:10px;
+      padding:12px;
+      min-width:140px;
+      border:1px solid rgba(31,59,87,0.035);
+      box-shadow: 0 3px 10px rgba(31,59,87,0.03);
+      font-size:14px;
+    }
+
+    .contact-card{
+      background:linear-gradient(180deg,#fbffff,#ffffff);
+      border-radius:10px;
+      padding:16px;
+      border:1px solid rgba(43,122,120,0.06);
+    }
+    .contact-card h3{ margin:0 0 8px 0; color:var(--accent-2); }
+    .contact-row{ display:flex; gap:8px; align-items:center; color:var(--muted); font-size:14px; margin:6px 0; }
+    .phone{ font-weight:700; color:var(--accent); }
+
+    main{
+      margin-top:18px;
+      display:grid;
+      gap:18px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+      border:1px solid rgba(31,59,87,0.04);
+    }
+    h3{ margin-top:0; color:var(--accent); font-size:18px; }
+    p{ color:#374151; margin:0 0 12px 0; }
+
+    .services{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .service-item{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+    }
+    .service-icon{
+      width:36px;
+      height:36px;
+      border-radius:8px;
+      background:linear-gradient(180deg,#f3faf9,#eef8f7);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:var(--accent-2);
+      border:1px solid rgba(43,122,120,0.06);
+    }
+
+    footer{
+      margin-top:18px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+      padding:18px 6px;
+    }
+
+    /* Мобильная отзывчивость */
+    @media (max-width:880px){
+      .hero{ grid-template-columns:1fr; }
+      .brand h1{ font-size:16px; }
+      .logo{ width:56px; height:56px; }
+      .wrap{ padding:8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo" aria-hidden="true">
+          <!-- Простой SVG логотип: грузовик + плюс -->
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Логотип Логистика Плюс">
+            <rect x="2" y="6" width="44" height="28" rx="6" fill="#fff"/>
+            <path d="M6 24h24v-8H34l6 8h2" stroke="#1f3b57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16" cy="34" r="3.6" fill="#1f3b57"/>
+            <circle cx="34" cy="34" r="3.6" fill="#1f3b57"/>
+            <rect x="36" y="8" width="6" height="6" rx="1.2" fill="#2b7a78"/>
+            <path d="M38 10v4M36 12h4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Логистика Плюс</h1>
+          <p>Надежность | Эффективность | Клиентоориентированность</p>
+        </div>
+      </a>
+
+      <nav>
+        <a class="btn" href="#services">Услуги</a>
+        <a class="btn" href="#about">О компании</a>
+        <a class="btn" href="#contacts">Контакты</a>
+      </nav>
+    </header>
+
+    <section class="hero" role="region" aria-label="Главная информация">
+      <div class="intro">
+        <h2>Бесперебойное движение товаров. Надёжные решения.</h2>
+        <p class="lead">«Логистика Плюс» обеспечивает эффективные, прозрачные и выгодные логистические маршруты для вашего бизнеса. Мы минимизируем задержки, оптимизируем расходы и помогаем вам расти.</p>
+
+        <div class="features" aria-hidden="false">
+          <div class="feature"><strong>Точность</strong><div style="color:var(--muted); font-size:13px;">Контроль на каждом этапе</div></div>
+          <div class="feature"><strong>Скорость</strong><div style="color:var(--muted); font-size:13px;">Быстрая обработка заявок</div></div>
+          <div class="feature"><strong>Поддержка</strong><div style="color:var(--muted); font-size:13px;">Персональный менеджер</div></div>
+          <div class="feature"><strong>Прозрачные цены</strong><div style="color:var(--muted); font-size:13px;">Честные условия</div></div>
+        </div>
+      </div>
+
+      <aside class="contact-card" id="contacts" role="complementary" aria-label="Контактная информация">
+        <h3>Свяжитесь с нами</h3>
+        <div class="contact-row"><strong>Адрес:</strong><span style="margin-left:auto; color:var(--muted)">г. Орехово-Зуево, ул. Пушкино, д. 3А</span></div>
+        <div class="contact-row"><strong>Телефон:</strong><span class="phone">7-969-281-7760</span></div>
+        <div class="contact-row"><strong>Email:</strong><span style="margin-left:auto; color:var(--muted)">info@logistika-plus.ru</span></div>
+        <div style="height:10px"></div>
+        <a class="btn" href="tel:+79692817760">Позвонить</a>
+        <a class="btn" href="#about" style="background:var(--accent); color:#fff; border:none;">О компании</a>
+      </aside>
+    </section>
+
+    <main>
+      <section class="card" id="about" aria-labelledby="about-title">
+        <h3 id="about-title">О компании</h3>
+        <p><strong>Логистика Плюс</strong> — это команда специалистов, которая обеспечивает бесперебойное и эффективное движение товаров для предприятий разного масштаба. Наша цель — помочь бизнесу расти, обеспечить клиентов качественной и своевременной доставкой и тем самым повышать качество жизни конечных потребителей.</p>
+        <p>Мы работаем с транспортными партнёрами и технологиями, чтобы сократить время доставки, снизить потери и сделать процесс прозрачным для клиентов. Для каждой задачи предлагается индивидуальное решение с учётом приоритетов клиента.</p>
+      </section>
+
+      <section class="card" id="services" aria-labelledby="services-title">
+        <h3 id="services-title">Услуги</h3>
+        <div class="services">
+          <div class="service-item">
+            <div class="service-icon">1</div>
+            <div>
+              <strong>Организация перевозок</strong>
+              <p style="margin:6px 0 0 0;">Автомобильные и мультимодальные маршруты, оптимизация грузопотоков.</p>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <div class="service-icon">2</div>
+            <div>
+              <strong>Складские решения</strong>
+              <p style="margin:6px 0 0 0;">Хранение, обработка и подготовка заказов под отправку.</p>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <div class="service-icon">3</div>
+            <div>
+              <strong>Логистика для e-commerce</strong>
+              <p style="margin:6px 0 0 0;">Быстрая доставка интернет-заказов и возвратная логистика.</p>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <div class="service-icon">4</div>
+            <div>
+              <strong>Персонализированные решения</strong>
+              <p style="margin:6px 0 0 0;">Проектная логистика под задачи клиента — от складирования до распределения.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="why-title">
+        <h3 id="why-title">Почему выбирают нас</h3>
+        <ul style="color:#374151; margin:0; padding-left:18px  ">
+          <li>Прозрачные процессы — вы всегда знаете статус груза.</li>
+          <li>Индивидуальные тарифы — оптимизируем стоимость под ваш бизнес.</li>
+          <li>Ответственный сервис — персональный менеджер для каждого клиента.</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="contact-simple">
+        <h3 id="contact-simple">Контакты</h3>
+        <p><strong>Адрес:</strong> г. Орехово-Зуево, ул. Пушкино, дом 3А</p>
+        <p><strong>Телефон:</strong> <a href="tel:+79692817760">7-969-281-7760</a></p>
+        <p><strong>Email:</strong> info@logistika-plus.ru</p>
+
+        <!-- Заготовка для карты: можно вставить iframe с Яндекс.Картами / Google Maps -->
+        <p style="color:var(--muted); font-size:13px; margin-top:8px;">(Замените блок карты на iframe Google/Яндекс по желанию — инструкция ниже.)</p>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Логистика Плюс — Все права защищены.
+    </footer>
+  </div>
+
+  <script>
+    // Автообновление года
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Небольшая доступность: переключение фокус-клавиш
+    (function(){document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        var id = this.getAttribute('href').slice(1);
+        if(!id) return;
+        var el = document.getElementById(id);
+        if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); e.preventDefault(); el.tabIndex = -1; el.focus(); }
+      });
+    });})();
+  </script>
+</body>
+</html>
